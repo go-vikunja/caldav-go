@@ -24,30 +24,30 @@ var NS_PREFIXES = map[string]string{
 }
 
 var (
-	CALENDAR_TG                         = xml.Name{CALDAV_NS, "calendar"}
-	CALENDAR_COLOR_TG                   = xml.Name{ICAL_NS, "calendar-color"}
-	CALENDAR_DATA_TG                    = xml.Name{CALDAV_NS, "calendar-data"}
-	CALENDAR_HOME_SET_TG                = xml.Name{CALDAV_NS, "calendar-home-set"}
-	CALENDAR_QUERY_TG                   = xml.Name{CALDAV_NS, "calendar-query"}
-	CALENDAR_MULTIGET_TG                = xml.Name{CALDAV_NS, "calendar-multiget"}
-	CALENDAR_USER_ADDRESS_SET_TG        = xml.Name{CALDAV_NS, "calendar-user-address-set"}
-	COLLECTION_TG                       = xml.Name{DAV_NS, "collection"}
-	CURRENT_USER_PRINCIPAL_TG           = xml.Name{DAV_NS, "current-user-principal"}
-	DISPLAY_NAME_TG                     = xml.Name{DAV_NS, "displayname"}
-	GET_CONTENT_LENGTH_TG               = xml.Name{DAV_NS, "getcontentlength"}
-	GET_CONTENT_TYPE_TG                 = xml.Name{DAV_NS, "getcontenttype"}
-	GET_CTAG_TG                         = xml.Name{CALSERV_NS, "getctag"}
-	GET_ETAG_TG                         = xml.Name{DAV_NS, "getetag"}
-	GET_LAST_MODIFIED_TG                = xml.Name{DAV_NS, "getlastmodified"}
-	HREF_TG                             = xml.Name{DAV_NS, "href"}
-	OWNER_TG                            = xml.Name{DAV_NS, "owner"}
-	PRINCIPAL_TG                        = xml.Name{DAV_NS, "principal"}
-	PRINCIPAL_COLLECTION_SET_TG         = xml.Name{DAV_NS, "principal-collection-set"}
-	PRINCIPAL_URL_TG                    = xml.Name{DAV_NS, "principal-URL"}
-	RESOURCE_TYPE_TG                    = xml.Name{DAV_NS, "resourcetype"}
-	STATUS_TG                           = xml.Name{DAV_NS, "status"}
-	SUPPORTED_CALENDAR_COMPONENT_SET_TG = xml.Name{CALDAV_NS, "supported-calendar-component-set"}
-	SYNC_TOKEN_TG                       = xml.Name{DAV_NS, "sync-token"}
+	CALENDAR_TG                         = xml.Name{Space: CALDAV_NS, Local: "calendar"}
+	CALENDAR_COLOR_TG                   = xml.Name{Space: ICAL_NS, Local: "calendar-color"}
+	CALENDAR_DATA_TG                    = xml.Name{Space: CALDAV_NS, Local: "calendar-data"}
+	CALENDAR_HOME_SET_TG                = xml.Name{Space: CALDAV_NS, Local: "calendar-home-set"}
+	CALENDAR_QUERY_TG                   = xml.Name{Space: CALDAV_NS, Local: "calendar-query"}
+	CALENDAR_MULTIGET_TG                = xml.Name{Space: CALDAV_NS, Local: "calendar-multiget"}
+	CALENDAR_USER_ADDRESS_SET_TG        = xml.Name{Space: CALDAV_NS, Local: "calendar-user-address-set"}
+	COLLECTION_TG                       = xml.Name{Space: DAV_NS, Local: "collection"}
+	CURRENT_USER_PRINCIPAL_TG           = xml.Name{Space: DAV_NS, Local: "current-user-principal"}
+	DISPLAY_NAME_TG                     = xml.Name{Space: DAV_NS, Local: "displayname"}
+	GET_CONTENT_LENGTH_TG               = xml.Name{Space: DAV_NS, Local: "getcontentlength"}
+	GET_CONTENT_TYPE_TG                 = xml.Name{Space: DAV_NS, Local: "getcontenttype"}
+	GET_CTAG_TG                         = xml.Name{Space: CALSERV_NS, Local: "getctag"}
+	GET_ETAG_TG                         = xml.Name{Space: DAV_NS, Local: "getetag"}
+	GET_LAST_MODIFIED_TG                = xml.Name{Space: DAV_NS, Local: "getlastmodified"}
+	HREF_TG                             = xml.Name{Space: DAV_NS, Local: "href"}
+	OWNER_TG                            = xml.Name{Space: DAV_NS, Local: "owner"}
+	PRINCIPAL_TG                        = xml.Name{Space: DAV_NS, Local: "principal"}
+	PRINCIPAL_COLLECTION_SET_TG         = xml.Name{Space: DAV_NS, Local: "principal-collection-set"}
+	PRINCIPAL_URL_TG                    = xml.Name{Space: DAV_NS, Local: "principal-URL"}
+	RESOURCE_TYPE_TG                    = xml.Name{Space: DAV_NS, Local: "resourcetype"}
+	STATUS_TG                           = xml.Name{Space: DAV_NS, Local: "status"}
+	SUPPORTED_CALENDAR_COMPONENT_SET_TG = xml.Name{Space: CALDAV_NS, Local: "supported-calendar-component-set"}
+	SYNC_TOKEN_TG                       = xml.Name{Space: DAV_NS, Local: "sync-token"}
 )
 
 // Namespaces returns the default XML namespaces in for CalDAV contents.
