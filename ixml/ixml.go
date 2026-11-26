@@ -13,16 +13,19 @@ const (
 	DAV_NS     = "DAV:"
 	CALDAV_NS  = "urn:ietf:params:xml:ns:caldav"
 	CALSERV_NS = "http://calendarserver.org/ns/"
+	ICAL_NS    = "http://apple.com/ns/ical/"
 )
 
 var NS_PREFIXES = map[string]string{
 	DAV_NS:     "D",
 	CALDAV_NS:  "C",
 	CALSERV_NS: "CS",
+	ICAL_NS:    "ICAL",
 }
 
 var (
 	CALENDAR_TG                         = xml.Name{CALDAV_NS, "calendar"}
+	CALENDAR_COLOR_TG                   = xml.Name{ICAL_NS, "calendar-color"}
 	CALENDAR_DATA_TG                    = xml.Name{CALDAV_NS, "calendar-data"}
 	CALENDAR_HOME_SET_TG                = xml.Name{CALDAV_NS, "calendar-home-set"}
 	CALENDAR_QUERY_TG                   = xml.Name{CALDAV_NS, "calendar-query"}
@@ -52,7 +55,8 @@ func Namespaces() string {
 	bf := new(lib.StringBuffer)
 	bf.Write(`xmlns:%s="%s" `, NS_PREFIXES[DAV_NS], DAV_NS)
 	bf.Write(`xmlns:%s="%s" `, NS_PREFIXES[CALDAV_NS], CALDAV_NS)
-	bf.Write(`xmlns:%s="%s"`, NS_PREFIXES[CALSERV_NS], CALSERV_NS)
+	bf.Write(`xmlns:%s="%s" `, NS_PREFIXES[CALSERV_NS], CALSERV_NS)
+	bf.Write(`xmlns:%s="%s"`, NS_PREFIXES[ICAL_NS], ICAL_NS)
 
 	return bf.String()
 }

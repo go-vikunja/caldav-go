@@ -14,13 +14,14 @@ import (
 // it does not touch the file system nor the globals, so several independent storages can be used
 // at the same time (which is needed, for example, to test concurrent requests).
 func NewMemoryStorage() *MemoryStorage {
-	return &MemoryStorage{resources: make(map[string]string), nonCalendars: make(map[string]bool)}
+	return &MemoryStorage{resources: make(map[string]string), nonCalendars: make(map[string]bool), colors: make(map[string]string)}
 }
 
 type MemoryStorage struct {
 	// resource path -> resource content. Paths ending with a "/" are collections.
 	resources    map[string]string
 	nonCalendars map[string]bool
+	colors       map[string]string
 }
 
 // AddResource adds a resource with the given content to the storage. Paths ending
@@ -33,6 +34,12 @@ func (s *MemoryStorage) AddResource(path, content string) {
 func (s *MemoryStorage) AddNonCalendarCollection(path string) {
 	s.resources[path] = ""
 	s.nonCalendars[path] = true
+}
+
+// AddColoredCollection adds a collection with the given color.
+func (s *MemoryStorage) AddColoredCollection(path, color string) {
+	s.resources[path] = ""
+	s.colors[path] = color
 }
 
 func (s *MemoryStorage) GetResources(rpath string, withChildren bool) ([]data.Resource, error) {
@@ -126,7 +133,10 @@ func (s *MemoryStorage) DeleteResource(rpath string) error {
 }
 
 func (s *MemoryStorage) newResource(rpath, content string) data.Resource {
-	return data.NewResource(rpath, memoryResourceAdapter{content, isCollectionPath(rpath), !s.nonCalendars[rpath]})
+	resource := data.NewResource(rpath, memoryResourceAdapter{content, isCollectionPath(rpath), !s.nonCalendars[rpath]})
+	resource.Color = s.colors[rpath]
+
+	return resource
 }
 
 // Returns the direct children paths of the collection in `rpath`, sorted to keep the results stable.

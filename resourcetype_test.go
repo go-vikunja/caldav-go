@@ -28,7 +28,7 @@ func TestPropfindResourceTypeOfNonCalendarCollection(t *testing.T) {
 
 	expectedRespBody := `
 	<?xml version="1.0" encoding="UTF-8"?>
-	<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav" xmlns:CS="http://calendarserver.org/ns/">
+	<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav" xmlns:CS="http://calendarserver.org/ns/" xmlns:ICAL="http://apple.com/ns/ical/">
 		<D:response>
 			<D:href>/users/home</D:href>
 			<D:propstat>

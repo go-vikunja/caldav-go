@@ -63,7 +63,9 @@ type ResourceRecurrence struct {
 // the non-collection would be the leaves.
 type Resource struct {
 	Name string
-	Path string
+	// Color is answered as Apple's calendar-color property. Empty means the property is not found.
+	Color string
+	Path  string
 
 	pathSplit []string
 	adapter   ResourceAdapter

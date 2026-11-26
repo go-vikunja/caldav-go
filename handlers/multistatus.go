@@ -95,6 +95,10 @@ func (ms *multistatusResp) Propstats(resource *data.Resource, reqprops []xml.Nam
 			if pfound {
 				pvalue.Content = ixml.EscapeText(pvalue.Content)
 			}
+		case ixml.CALENDAR_COLOR_TG:
+			if resource.Color != "" {
+				pvalue.Content, pfound = ixml.EscapeText(resource.Color), true
+			}
 		case ixml.GET_LAST_MODIFIED_TG:
 			pvalue.Content, pfound = resource.GetLastModified(http.TimeFormat)
 		case ixml.OWNER_TG:
