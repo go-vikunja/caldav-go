@@ -18,6 +18,10 @@ func (b *StringBuffer) Write(format string, elem ...interface{}) {
 	b.buffer.WriteString(fmt.Sprintf(format, elem...))
 }
 
+func (b *StringBuffer) WriteString(s string) {
+	b.buffer.WriteString(s)
+}
+
 func (b *StringBuffer) String() string {
 	return b.buffer.String()
 }

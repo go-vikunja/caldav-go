@@ -171,7 +171,7 @@ func (ms *multistatusResp) ToXML() string {
 	// iterate over event hrefs and build multistatus XML on the fly
 	for _, response := range ms.Responses {
 		bf.Write("<D:response>")
-		bf.Write(ixml.HrefTag(response.Href))
+		bf.WriteString(ixml.HrefTag(response.Href))
 
 		if response.Found {
 			propstats := response.Propstats.Clone()
@@ -182,7 +182,7 @@ func (ms *multistatusResp) ToXML() string {
 				if len(propstats) == 0 {
 					bf.Write("<D:propstat>")
 					bf.Write("<D:prop/>")
-					bf.Write(ixml.StatusTag(http.StatusOK))
+					bf.WriteString(ixml.StatusTag(http.StatusOK))
 					bf.Write("</D:propstat>")
 					bf.Write("</D:response>")
 
@@ -194,15 +194,15 @@ func (ms *multistatusResp) ToXML() string {
 				bf.Write("<D:propstat>")
 				bf.Write("<D:prop>")
 				for _, prop := range props {
-					bf.Write(ms.propToXML(prop))
+					bf.WriteString(ms.propToXML(prop))
 				}
 				bf.Write("</D:prop>")
-				bf.Write(ixml.StatusTag(status))
+				bf.WriteString(ixml.StatusTag(status))
 				bf.Write("</D:propstat>")
 			}
 		} else {
 			// if does not find the resource set 404
-			bf.Write(ixml.StatusTag(http.StatusNotFound))
+			bf.WriteString(ixml.StatusTag(http.StatusNotFound))
 		}
 		bf.Write("</D:response>")
 	}
