@@ -80,8 +80,14 @@ func TestEtag(t *testing.T) {
 
 	adp.collection = true
 	etag, found = res.GetEtag()
+	if etag != "2222" || !found {
+		t.Error("Collection etag should come from the adapter")
+	}
+
+	adp.etag = ""
+	etag, found = res.GetEtag()
 	if etag != "" || found {
-		t.Error("Collections should not have etags associated")
+		t.Error("Empty etag should not be found")
 	}
 }
 
