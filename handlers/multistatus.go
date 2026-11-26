@@ -7,6 +7,7 @@ import (
 	"github.com/samedi/caldav-go/ixml"
 	"github.com/samedi/caldav-go/lib"
 	"net/http"
+	"sort"
 )
 
 // Wraps a multistatus response. It contains the set of `Responses`
@@ -190,7 +191,14 @@ func (ms *multistatusResp) ToXML() string {
 				}
 			}
 
-			for status, props := range propstats {
+			statuses := make([]int, 0, len(propstats))
+			for status := range propstats {
+				statuses = append(statuses, status)
+			}
+			sort.Ints(statuses)
+
+			for _, status := range statuses {
+				props := propstats[status]
 				bf.Write("<D:propstat>")
 				bf.Write("<D:prop>")
 				for _, prop := range props {
