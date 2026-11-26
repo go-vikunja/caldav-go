@@ -11,8 +11,8 @@ import (
 func TestToXML(t *testing.T) {
 	ms := new(multistatusResp)
 	ms.Responses = append(ms.Responses, msResponse{
-		Href:      "/123",
-		Found:     true,
+		Href:  "/123",
+		Found: true,
 		Propstats: msPropstats{
 			200: msProps{
 				msProp{Tag: xml.Name{Local: "getetag"}},
